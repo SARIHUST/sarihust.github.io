@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamForce Poster v2 · SIGGRAPH Asia 2026</title>
+<style>
+:root{
+  --bg:#ffffff; --ink:#151515; --ink2:#3a3a3a; --muted:#5f6670; --dim:#8a9099;
+  --line:#dcdfe4; --line2:#c4c9d1; --soft:#f5f6f8; --soft2:#eceef2;
+  --red:#c8102e; --ours:#d9432b; --blue:#1f5fbf; --green:#1f8a4c; --amber:#b77800; --violet:#6b4fc4;
+  --b1:#8c96a6; --b2:#b7bfcb; --b3:#dde1e7;
+  --serif:"Times New Roman","STIX Two Text",Times,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2b2d31;color:var(--ink);overflow:hidden;font-family:var(--serif);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#poster{width:1920px;height:1080px;flex:none;position:relative;overflow:hidden;transform-origin:center;background:var(--bg);display:flex;flex-direction:column;padding:12px 26px 0}
+b,strong{font-weight:700;color:var(--ink)}
+.hl{color:var(--ours)} .hb{color:var(--blue)} .hg{color:var(--green)} .ha{color:var(--amber)} .hv{color:var(--violet)}
+.sans{font-family:var(--sans)}
+
+/* ---------- header ---------- */
+.top{display:grid;grid-template-columns:250px 1fr 290px;align-items:center;height:118px;flex:none;border-bottom:3px solid var(--ink)}
+.top .lft{display:flex;align-items:center;gap:14px}
+.top .lft img{height:70px}
+.top .mid{text-align:center}
+.top .t1{font-size:40px;white-space:nowrap;font-weight:700;letter-spacing:-.3px;line-height:1.05}
+.top .t1 .sf{color:var(--red)}
+.top .au{font-size:20px;font-weight:700;margin-top:6px}
+.top .au sup{font-size:12px}
+.top .af{font-size:15.5px;color:var(--ink2);margin-top:2px}
+.top .af sup{font-size:10px}
+.top .rgt{display:flex;justify-content:flex-end;gap:12px}
+.qr{display:flex;flex-direction:column;align-items:center;font-size:14px;font-style:italic;color:var(--ink2)}
+.qr img{width:82px;height:82px;display:block}
+
+/* ---------- columns ---------- */
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:338px 400px 310px 440px 1fr;gap:0;padding:8px 0 4px}
+.col{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0;padding:0 14px;border-right:1px solid var(--line)}
+.col.sb{justify-content:space-between}
+.col:first-child{padding-left:0} .col:last-child{padding-right:0;border-right:none}
+.sh{display:flex;align-items:center;gap:8px;font-size:27px;color:var(--red);line-height:1.1;padding-top:2px}
+.sh::before{content:"➢";font-size:22px}
+.xbtn{margin-left:auto;font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px 3px 9px;cursor:pointer;background:#fff;letter-spacing:.2px}
+.xbtn:hover{background:var(--red);color:#fff}
+.sub{display:flex;flex-direction:column;gap:5px;min-height:0}
+.sub.grow{flex:1}
+.sub h3{font-size:18.5px;font-weight:700;line-height:1.15}
+.sub h3 small{font-weight:400;font-style:italic;color:var(--muted);font-size:14px;margin-left:6px}
+.sub p{font-size:15.5px;line-height:1.3;color:var(--ink2)}
+.q{font-size:17.5px;font-weight:700;font-style:italic;text-align:center;line-height:1.25;padding:0 4px}
+ul.dia{list-style:none;display:flex;flex-direction:column;gap:4px}
+ul.dia li{font-size:15px;line-height:1.28;padding-left:19px;position:relative;color:var(--ink2)}
+ul.dia li::before{content:"❖";position:absolute;left:0;top:0;font-size:13px;color:var(--ink)}
+.fig{font-size:13.5px;line-height:1.25;color:var(--ink2)}
+.fig::first-word{font-weight:700}
+.fig b{font-weight:700}
+.tiny{font-size:12.5px;color:var(--dim);line-height:1.25}
+
+/* media tiles */
+.v{position:relative;border-radius:6px;overflow:hidden;background:#000;border:1px solid var(--line2);cursor:zoom-in;aspect-ratio:832/480}
+.v video,.v img{display:block;width:100%;height:100%;object-fit:cover}
+.v.contain video,.v.contain img{object-fit:contain}
+.v .l{position:absolute;left:5px;top:5px;font-family:var(--sans);font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.9);color:var(--ink);line-height:1.4;pointer-events:none}
+.v .l.o{background:var(--ours);color:#fff}
+.v .l.y{background:#ffd479;color:#000}
+.v .l.k{background:#333;color:#fff}
+.v.of{outline:2.5px solid var(--ours);outline-offset:-1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;font-family:var(--sans)}
+.chip{all:unset;cursor:pointer;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:#fff}
+.chip:hover{color:var(--ink);border-color:var(--ink2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{all:unset;cursor:pointer;font-family:var(--sans);font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:7px;border:1px solid var(--line2);color:var(--ink);background:#fff}
+.btn:hover{background:var(--soft)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden;font-family:var(--sans)}
+.seg button{all:unset;cursor:pointer;padding:2px 9px;font-size:12px;font-weight:600;color:var(--muted);background:#fff}
+.seg button.on{background:var(--ours);color:#fff}
+
+/* motivation */
+.flow{display:flex;align-items:center;gap:4px;font-family:var(--sans);font-size:12px}
+.flow .lb{width:62px;font-weight:700;color:var(--ink)}
+.flow span{background:var(--soft);border:1px solid var(--line2);border-radius:5px;padding:2px 6px;color:var(--ink2);white-space:nowrap}
+.flow span.a{background:#fde8e4;border-color:var(--ours);color:var(--ours);font-weight:700}
+.flow i{font-style:normal;color:var(--dim)}
+.ctrl{position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:888/434}
+.ctrl img{width:100%;height:100%;object-fit:cover;display:block}
+.ctrl svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl .l{position:absolute;left:5px;top:4px;font-family:var(--sans);font-size:12.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.ctrl .d{position:absolute;left:0;right:0;bottom:0;padding:12px 6px 4px;font-family:var(--sans);font-size:11px;line-height:1.22;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.ctrl.f{outline:2.5px solid var(--ours);outline-offset:-1px}
+.ctrl.f .l{color:#ffb2a4}
+.vsx{position:relative;border-radius:5px;overflow:hidden;border:1px solid var(--line2);cursor:zoom-in;background:#fff}
+.vsx img{display:block;width:100%}
+.vsx span{position:absolute;right:4px;top:3px;font-family:var(--sans);font-size:10.5px;font-weight:800;padding:0 5px;border-radius:4px;background:rgba(255,255,255,.92);color:var(--ink2)}
+.vsx.o{outline:2px solid var(--ours);outline-offset:-1px}
+.vsx.o span{background:var(--ours);color:#fff}
+.effbar{height:20px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:1.4px;color:#fff;background:linear-gradient(90deg,#7c8798 0%,#7c8798 45%,var(--ours))}
+
+/* method */
+.pipe{position:relative;border-radius:6px;overflow:hidden;background:#fff;border:1px solid var(--line2);cursor:zoom-in}
+.pipe img{display:block;width:100%}
+.pipe .hot{position:absolute;border:3px solid var(--ours);border-radius:8px;box-shadow:0 0 0 999px rgba(255,255,255,.55);transition:all .4s cubic-bezier(.4,.1,.2,1);pointer-events:none}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.step{display:flex;gap:6px;align-items:flex-start;padding:6px 7px;border-radius:7px;border:1px solid transparent;cursor:pointer;font-size:15px;line-height:1.25;color:var(--ink2)}
+.step .k{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-size:11px;font-weight:800;border:1.5px solid var(--ink2);color:var(--ink)}
+.step.on{background:#fdf0ed;border-color:#f3c3b9}
+.step.on .k{background:var(--ours);border-color:var(--ours);color:#fff}
+.eq{font-size:20px;line-height:1.35;text-align:center}
+.eq .m{color:var(--blue)} .eq .f{color:var(--amber)} .eq .cc{color:var(--green)} .eq .s{color:var(--violet)}
+.eq.sm{font-size:16px;color:var(--ink2)}
+#fwP{justify-content:space-between}
+.fw canvas.main{display:block;width:100%;aspect-ratio:3/2;border-radius:6px;cursor:crosshair;background:#eee;touch-action:none;border:1px solid var(--line2)}
+.chan{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.chan figure{text-align:center}
+.chan canvas{width:100%;aspect-ratio:3/2;display:block;border-radius:4px;border:1px solid var(--line2)}
+.chan figcaption{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:1px}
+.chan figcaption b{font-family:ui-monospace,Menlo,monospace;font-weight:600;font-size:10.5px}
+.row{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:12px;color:var(--muted)}
+input[type=range]{accent-color:var(--ours);width:80px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--ink)}
+
+/* data */
+.big{font-size:23px;font-weight:700;text-align:center;line-height:1.05}
+.big small{display:block;font-size:13px;color:var(--muted);font-weight:400;font-style:italic;margin-top:2px}
+.dstep{display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center}
+.dstep .im{border-radius:5px;overflow:hidden;aspect-ratio:832/480;background:#fff;display:flex;align-items:center;justify-content:center;border:1px solid var(--line2);cursor:zoom-in}
+.dstep .im img,.dstep .im video{width:100%;height:100%;object-fit:cover;display:block}
+.dstep .tx{font-size:14px;color:var(--ink2);line-height:1.22}
+.dstep .tx b{display:block;font-size:15px}
+.dstep .tx b em{font-style:normal;color:var(--red);margin-right:4px}
+.dfig{position:relative;border-radius:6px}
+.dfig .hot{position:absolute;border:3.5px solid var(--ours);border-radius:16px;box-shadow:0 0 0 2px rgba(255,255,255,.9);transition:all .4s cubic-bezier(.4,.1,.2,1);pointer-events:none;z-index:5}
+#dfig{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:2px}
+#dfig .dc{position:relative;border:1px solid var(--line2);border-radius:7px;padding:5px;display:flex;flex-direction:column;gap:4px;background:#fff;transition:opacity .3s}
+#dfig .dc.w{grid-column:1/3}
+#dfig .dc .n{position:absolute;z-index:3;left:-1px;top:-1px;width:18px;height:18px;border-radius:6px 0 6px 0;background:var(--ink);color:#fff;font-family:var(--sans);font-size:11px;font-weight:800;display:grid;place-items:center}
+#dfig .dc .lb{font-family:var(--sans);font-size:11.5px;font-weight:700;text-align:center;color:var(--ink2)}
+#dfig .dc .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:832/480;gap:4px}
+#dfig .tch{border-radius:7px;background:#e7effb;border:1.5px solid #a9c2ea;padding:6px 10px;text-align:center;font-size:14px;font-weight:700;line-height:1.1}
+.dfig .dc,.dfig .st{transition:opacity .3s}
+
+.dp .bx>*{margin-top:0!important}
+.dp .bx p{font-size:17.5px}
+
+.dsteps{display:flex;flex-direction:column;gap:2px}
+.ds{display:flex;gap:6px;align-items:center;padding:3px 6px;border-radius:7px;border:1px solid transparent;cursor:pointer;font-size:14px;line-height:1.2;color:var(--ink2)}
+.ds .k{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-size:11px;font-weight:800;border:1.5px solid var(--ink2);color:var(--ink)}
+.ds.on{background:#fdf0ed;border-color:#f3c3b9}
+.ds.on .k{background:var(--ours);border-color:var(--ours);color:#fff}
+.dp2{flex:1;min-width:0;display:flex;gap:30px;position:relative;align-items:stretch;font-family:var(--serif)}
+.dp2 .ln{position:absolute;left:30px;right:30px;top:52%;height:3px;background:#5b6370;z-index:0}
+.dp2 .st{display:flex;flex-direction:column;min-width:0;position:relative;z-index:1;border-radius:22px}
+.dp2 .st h4{font-size:29px;font-weight:700;color:var(--red);text-align:center;margin:2px 0 12px;white-space:nowrap}
+.dp2 .bx{flex:1;background:#f5f6f8;border:1.5px solid #d3d7de;border-radius:28px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0}
+.dp2 .sv{font-size:25px;font-weight:700;text-align:center;line-height:1.2;color:var(--ink)}
+.dp2 .sv.sm{font-size:21px;font-weight:600;color:var(--ink2)}
+.dp2 .sv.it{font-style:italic;font-weight:600}
+.dp2 .sv.gl{color:#4f9a55;font-size:30px}
+.dp2 .sv.lc{color:#1aa7b8;font-size:30px}
+.dp2 img.ph{width:100%;display:block;border-radius:4px}
+.dp2 .dn{width:58px;height:88px;flex:none}
+.dp2 .qw{display:flex;align-items:center;gap:8px;justify-content:center}
+.dp2 .qw img{width:72px}
+.dp2 .qw span{font-size:33px;font-weight:700;white-space:nowrap}
+.dp2 .rp{background:#fdeeee;border:1.5px solid #f0b1b1;color:#c8102e;border-radius:16px;padding:14px 14px;text-align:center;font-size:22px;font-weight:700;line-height:1.3;width:96%}
+.dp2 .cards{position:relative;width:86%;height:140px}
+.dp2 .cards div{position:absolute;width:78%;height:100px;border-radius:12px;background:#dbe7f8;border:2px solid #9db8e2}
+.dp2 .cards div:nth-child(1){left:0;top:40px}.dp2 .cards div:nth-child(2){left:10%;top:20px}.dp2 .cards div:nth-child(3){left:20%;top:0}
+.dp2 .fv{position:relative;width:100%}
+.dp2 .fv .v{border-radius:4px;border:none}
+.dp2 .fv img{position:absolute;right:-8px;bottom:-14px;width:58px}
+.pill{font-family:var(--sans);font-size:11px;border-radius:5px;padding:1px 6px;border:1px solid #e3b65c;color:#8a5a00;background:#fff7e6;display:inline-block;margin-top:2px}
+.ok{background:#eaf6ef;border:1.5px solid var(--green);color:var(--green);border-radius:7px;padding:4px;text-align:center;font-weight:700;font-size:17px}
+.tsteps{display:flex;gap:3px;margin-top:2px}
+.tsteps span{flex:1;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;padding:1px 0;border-radius:4px;background:var(--soft);border:1px solid var(--line2)}
+
+/* eval */
+.bars{display:flex;align-items:flex-end;gap:10px;height:104px;border-bottom:1.5px solid var(--ink2);padding:0 2px;margin-top:12px}
+.bg{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}
+.bb{flex:1;border-radius:2px 2px 0 0;position:relative;transition:height .55s cubic-bezier(.3,.1,.2,1)}
+.bb span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-family:var(--sans);font-size:9.5px;color:var(--muted);white-space:nowrap;padding-bottom:1px}
+.bb.o span{color:var(--ours);font-weight:800;font-size:10.5px}
+.bb.na{height:4px!important;background:repeating-linear-gradient(45deg,var(--line2) 0 2px,transparent 2px 4px)!important}
+.xl{display:flex;gap:10px;font-family:var(--sans);font-size:10.5px;color:var(--muted);text-align:center;padding:0 2px}
+.xl div{flex:1}
+.legend{display:flex;gap:9px;flex-wrap:wrap;font-family:var(--sans);font-size:11px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+.hb2{display:grid;grid-template-columns:96px 1fr 44px;gap:6px;align-items:center;font-family:var(--sans);font-size:12px;margin-bottom:5px}
+.hb2 .nm{color:var(--muted);text-align:right;white-space:nowrap}
+.fps{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-family:var(--sans);font-size:12px;color:var(--muted);padding:4px 8px;border-radius:6px;background:#fdf0ed}
+.fps b{font-size:18px;color:var(--ours);font-weight:800}
+.fps i{flex-basis:100%;font-size:11px}
+.hb2 .tr{height:14px;background:var(--soft);border-radius:3px;position:relative;overflow:hidden}
+.hb2 .fl{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--b1)}
+.hb2 .val{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted)}
+.hb2.o .nm,.hb2.o .val{color:var(--ours);font-weight:700}
+.hb2.o .fl{background:var(--ours)}
+table.bk{border-collapse:collapse;width:100%;font-size:15px}
+table.bk th,table.bk td{padding:4px 4px;text-align:center}
+table.bk thead tr:first-child th{border-top:1.5px solid var(--ink)}
+table.bk thead tr:last-child th{border-bottom:1px solid var(--ink)}
+table.bk tbody tr:last-child td{border-bottom:1.5px solid var(--ink)}
+table.bk td:first-child,table.bk th:first-child{text-align:left}
+table.bk tr.ours td{font-weight:700;background:#fdf0ed}
+table.bk .clk{cursor:pointer}
+table.bk .clk:hover td{background:var(--soft)}
+table.bk .play{font-family:var(--sans);font-size:11px;color:var(--ours);font-weight:700}
+
+/* footer */
+.foot{flex:none;height:34px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:3px solid var(--ink);font-size:17px;font-style:italic;color:var(--ink2)}
+.foot .sep{color:var(--line2)}
+.foot kbd{font-family:var(--sans);font-style:normal;font-size:11px;border:1px solid var(--line2);border-radius:4px;padding:0 5px}
+
+/* ================= expand overlay (slide-style pages) ================= */
+#xp{position:absolute;inset:0;z-index:40;background:rgba(30,32,36,.45);backdrop-filter:blur(3px);display:none}
+#xp.on{display:block}
+#xp .box{position:absolute;left:26px;top:22px;right:26px;bottom:22px;background:#fff;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+#xp .bar{height:58px;flex:none;display:flex;align-items:center;gap:16px;padding:0 22px 0 30px;border-bottom:2px solid var(--ink)}
+#xp .bar .st{font-size:28px;color:var(--red);white-space:nowrap}
+#xp .bar .st::before{content:"➢ "}
+#xp .tabs{display:flex;gap:6px;flex:1;font-family:var(--sans)}
+#xp .tabs button{all:unset;cursor:pointer;font-size:15px;font-weight:600;color:var(--muted);padding:6px 14px;border-radius:999px;border:1px solid transparent}
+#xp .tabs button:hover{color:var(--ink);border-color:var(--line2)}
+#xp .tabs button.on{background:var(--ink);color:#fff}
+#xp .nb{all:unset;cursor:pointer;width:36px;height:34px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:8px;font-family:var(--sans);font-size:18px;color:var(--ink2)}
+#xp .nb:hover{background:var(--soft)}
+#xp .nb.x{font-size:20px;border-color:var(--ink2);color:var(--ink)}
+#xp .pages{flex:1;position:relative;min-height:0}
+.xpage{position:absolute;inset:0;padding:26px 44px 22px;display:none;flex-direction:column;font-family:var(--sans)}
+.xpage.on{display:flex}
+.xpage h1{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1.08;letter-spacing:-.3px}
+.xpage .lead{font-family:var(--serif);font-size:24px;color:var(--ink2);margin-top:6px;font-style:italic}
+.xpage .lead b{font-style:normal}
+.xpage .body{flex:1;min-height:0;margin-top:20px;display:flex;gap:28px}
+.xpage .c{display:flex;flex-direction:column;gap:16px;min-width:0}
+.xpage .box2{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.xpage .box2 h3{font-family:var(--serif);font-size:24px;font-weight:700;margin-bottom:6px}
+.xpage .box2 p,.xpage .box2 li{font-size:18px;color:var(--ink2);line-height:1.4}
+.xpage .box2 li{margin-left:20px;margin-bottom:4px}
+.xpage .box2.o{background:#fdf0ed;border-color:#f0b8ab}
+.xpage .cap{font-size:17px;color:var(--ink2);line-height:1.35;margin-top:6px}
+.xpage .v .l{font-size:15px;padding:3px 9px;border-radius:6px;left:9px;top:9px}
+.xpage .v{border-radius:10px}
+.xpage .chips .chip{font-size:16px;padding:6px 15px}
+.xpage .tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:6px;background:var(--soft2);color:var(--ink2)}
+.xpage .tag.o{background:var(--ours);color:#fff}
+.node{background:var(--soft);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:18px;text-align:center;line-height:1.25;color:var(--ink)}
+.node.dim{color:var(--muted)}
+.node.a{background:#fde8e4;border-color:var(--ours);color:var(--ours);font-weight:700}
+.arr{color:var(--dim);font-size:26px;flex:none}
+.fl{display:flex;align-items:center;gap:10px}
+.xctrl{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:18px;gap:10px}
+.xctrl h3{font-family:var(--serif);font-size:30px}
+.xctrl .qq{font-size:18px;min-height:52px;line-height:1.35;font-style:italic;color:var(--ink2)}
+.xctrl .im{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:888/434;flex:none}
+.xctrl .im img{width:100%;height:100%;object-fit:cover;display:block}
+.xctrl .im svg{position:absolute;inset:0;width:100%;height:100%}
+.xctrl .vv{font-size:18px;color:var(--ink2);line-height:1.35}
+.xctrl.f{border:2.5px solid var(--ours)}
+.xctrl.f h3{color:var(--ours)}
+.xeff{margin-top:18px;height:46px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:19px;font-weight:800;letter-spacing:2px;color:#fff;background:linear-gradient(90deg,#7c8798 0%,#7c8798 50%,var(--ours))}
+.miss{flex:1;min-height:0;display:grid;grid-template-columns:1150px 1fr;grid-template-rows:auto auto auto;gap:14px 26px;align-content:center}
+.miss .mi{display:flex;align-items:center}
+.miss .mi .v{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px}
+.miss .mi.o .v{outline:2.5px solid var(--ours);outline-offset:2px}
+.miss .mt{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.miss .mt p{font-size:19px}
+.miss .mt h3{margin:0}
+.gaprow{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:8px}
+.gaprow div{border-radius:12px;padding:14px 18px;font-size:20px;line-height:1.25}
+.gaprow .bad{background:var(--soft);border:1px solid var(--line2);color:var(--muted)}
+.gaprow .good{background:#eaf6ef;border:1.5px solid var(--green);color:#11502b;font-weight:700}
+.gaprow .ar{text-align:center;color:var(--green);font-size:28px;padding:0}
+.xsteps{display:flex;flex-direction:column;gap:10px}
+.xstep{cursor:pointer;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:14px 18px}
+.xstep .t{font-family:var(--serif);font-size:22px;font-weight:700;display:flex;gap:10px;align-items:center}
+.xstep .t i{font-style:normal;font-family:var(--sans);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;border:1.5px solid var(--ink2);flex:none}
+.xstep .d{font-size:17px;color:var(--ink2);line-height:1.38;margin-top:6px;display:none}
+.xstep.on{border-color:var(--ours);background:#fdf0ed}
+.xstep.on .t i{background:var(--ours);border-color:var(--ours);color:#fff}
+.xstep.on .d{display:block}
+.xsteps.all .xstep{padding:11px 16px}
+.xsteps.all .xstep .d{display:block;font-size:16px;margin-top:4px}
+.xpage .fw canvas.main{border-radius:12px}
+.xpage .chan canvas{border-radius:6px}
+.xpage .chan figcaption{font-size:15px;margin-top:4px}
+.xpage .chan figcaption b{font-size:14px}
+.xpage .row{font-size:17px}
+.xpage .seg button{font-size:16px;padding:6px 14px}
+.xpage input[type=range]{width:160px}
+.xpage .mono{font-size:15px}
+.xpage .eq{font-size:26px}
+.xpage .eq.sm{font-size:20px}
+.bigbtn{all:unset;cursor:pointer;padding:9px 20px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;font-size:18px}
+.bigbtn.g{background:#fff;color:var(--ink);border:1px solid var(--line2)}
+/* data pipeline (slide 21 style) */
+.dp{display:flex;gap:0;align-items:stretch;flex:1;min-height:0}
+.dp .st{flex:1;display:flex;flex-direction:column;min-width:0}
+.dp .st h4{font-family:var(--serif);font-size:25px;font-weight:700;margin:0 0 10px 4px}
+.dp .st h4 em{font-style:normal;color:var(--red)}
+.dp .bx{flex:1;border:2px solid var(--line2);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:11px;background:#fff;min-height:0}
+.dp .bx p{font-size:16.5px;color:var(--ink2);line-height:1.32}
+.dp .bx img{width:100%;border-radius:8px;display:block}
+.dp .cn{flex:none;width:34px;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:26px;padding-top:40px}
+.dp .lbl{font-weight:800;font-size:18px;color:var(--ink)}
+.dp .warn{font-size:15px;border-radius:9px;padding:8px 10px;border:1.5px solid #e3b65c;color:#8a5a00;background:#fff7e6;line-height:1.3}
+.dp .okk{font-size:21px;border-radius:12px;padding:10px;border:2px solid var(--green);color:var(--green);background:#eaf6ef;font-weight:800;text-align:center;line-height:1.2}
+.dp .ts{display:flex;gap:5px}
+.dp .ts span{flex:1;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:15px;padding:7px 0;border-radius:7px;background:var(--soft);border:1px solid var(--line2)}
+.dp .stack{position:relative;height:112px}
+.dp .stack div{position:absolute;width:62%;height:62px;border-radius:9px;border:1.5px solid var(--line2);background:#fff;display:grid;place-items:center;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+/* charts big */
+.xbars{display:flex;align-items:flex-end;gap:30px;height:330px;border-bottom:2px solid var(--ink2);padding:0 8px;margin-top:26px}
+.xbars .bg{gap:7px}
+.xbars .bb span{font-size:14px}
+.xbars .bb.o span{font-size:16px}
+.xxl{display:flex;gap:30px;padding:0 8px;font-size:17px;color:var(--muted);text-align:center;font-weight:600}
+.xxl div{flex:1}
+.xpage .legend{font-size:16px;gap:16px}
+.xpage .legend i{width:14px;height:14px}
+.xpage .hb2{grid-template-columns:270px 1fr 110px;font-size:18px;gap:14px;margin-bottom:11px}
+.xpage .hb2 .tr{height:28px;border-radius:6px}
+.xpage .hb2 .val{font-size:18px}
+.xpage table.bk{font-size:19px}
+.xpage table.bk th,.xpage table.bk td{padding:8px 10px}
+.bign{display:flex;gap:16px}
+.bign .k{flex:1;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.bign .k .l{font-size:16px;color:var(--muted)}
+.bign .k .rw{display:flex;align-items:baseline;gap:12px;margin-top:4px}
+.bign .k .from{font-size:30px;color:var(--dim);font-weight:700;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.bign .k .to{font-size:46px;color:var(--ours);font-weight:800;letter-spacing:-1px}
+.bign .k .ar{color:var(--green);font-size:26px}
+
+/* lightbox */
+#lb{position:absolute;inset:0;background:rgba(255,255,255,.97);z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px;font-family:var(--sans)}
+#lb.on{display:flex}
+#lb .ttl2{font-family:var(--serif);font-size:32px;font-weight:700}
+#lb .dsc{font-family:var(--serif);font-size:20px;color:var(--ink2);max-width:1500px;text-align:center;line-height:1.4}
+#lb .items{display:flex;gap:18px;justify-content:center;align-items:flex-start;width:100%}
+#lb .it{flex:1;max-width:1600px;display:flex;flex-direction:column;gap:8px}
+#lb .it video,#lb .it img{width:100%;max-height:760px;object-fit:contain;border-radius:10px;background:#000;display:block}
+#lb .it img{background:#fff}
+#lb .it .cap{font-size:20px;font-weight:700;text-align:center;color:var(--ink2)}
+#lb .it.o .cap{color:var(--ours)}
+#lb .it.o video{outline:3px solid var(--ours)}
+#lb .x{position:absolute;top:20px;right:30px;font-size:15px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="poster">
+
+<!-- ================= HEADER ================= -->
+<div class="top">
+  <div class="lft"><img src="assets/slides/sa26_logo.png" alt="SIGGRAPH Asia 2026"></div>
+  <div class="mid">
+    <div class="t1"><span class="sf">StreamForce</span>: Streaming Video Generation with Streaming Force Control</div>
+    <div class="au">Hanhui Wang<sup>1*</sup>, Yiming Xie<sup>1,2*</sup>, Haiwen Feng<sup>2,3</sup>, Zhaoyang Lv<sup>2</sup>, Shenlong Wang<sup>4†</sup>, Huaizu Jiang<sup>1†</sup></div>
+    <div class="af"><sup>1</sup>Northeastern University, <sup>2</sup>Impossible Research, <sup>3</sup>UC Berkeley, <sup>4</sup>UIUC &nbsp;·&nbsp; <sup>*</sup>Equal Contribution, <sup>†</sup>Equal Advising</div>
+  </div>
+  <div class="rgt">
+    <div class="qr"><img src="assets/slides/qr_project.png">Project</div>
+    <div class="qr"><img src="assets/slides/qr_paper.png">Paper</div>
+    <div class="qr"><img src="assets/slides/qr_code.png">Code</div>
+  </div>
+</div>
+
+<div class="cols">
+
+<!-- ================= 1 MOTIVATION ================= -->
+<div class="col">
+  <div class="sh">Motivation<button class="xbtn" data-x="mot">⤢ Expand</button></div>
+  <div class="q">Can we act on a generated world <u>while it unfolds</u> — by applying forces instead of describing outcomes?</div>
+  <div class="sub">
+    <h3>Video generator → world model</h3>
+    <div class="g2">
+      <div class="v" style="aspect-ratio:16/9" data-v="slides/sora_tokyo_walk" data-t="Video generator (OpenAI Sora)"><video muted loop playsinline></video><span class="l">Video generator</span></div>
+      <div class="v" style="aspect-ratio:16/9" data-v="slides/genie_world" data-t="World model (Google DeepMind Genie)"><video muted loop playsinline></video><span class="l o">World model</span></div>
+    </div>
+    <div class="flow"><b class="lb">render</b><span>condition</span><i>→</i><span>1 offline pass (~40 s)</span><i>→</i><span>clip</span></div>
+    <div class="flow"><b class="lb">world</b><span>chunk</span><i>→</i><span class="a">act</span><i>→</i><span>chunk</span><i>→</i><span class="a">act</span><i>→</i><span>chunk</span><i>⋯</i></div>
+  </div>
+  <div class="sub">
+    <h3>Specify the <span class="hl">cause</span>, not the effect</h3>
+    <div class="g2">
+      <div class="ctrl"><img src="assets/slides/smoke.png"><span class="l">Text</span><div class="d">coarse — no spatial / temporal precision</div></div>
+      <div class="ctrl"><img src="assets/slides/smoke.png"><svg viewBox="0 0 888 434" preserveAspectRatio="xMidYMid slice"><path d="M120 330 Q444 200 770 330" stroke="#5b8de0" stroke-width="12" fill="none" stroke-dasharray="26 16"/></svg><span class="l">Camera</span><div class="d">moves the observer, not the world</div></div>
+      <div class="ctrl"><img src="assets/slides/smoke.png"><svg viewBox="0 0 888 434" preserveAspectRatio="xMidYMid slice"><path d="M330 300 C380 230 430 270 480 190 S600 120 690 90" stroke="#f3b94d" stroke-width="12" fill="none"/><circle cx="330" cy="300" r="16" fill="#f3b94d"/></svg><span class="l">Trajectory</span><div class="d">you must already know the outcome</div></div>
+      <div class="ctrl f"><img src="assets/slides/smoke.png"><img src="assets/slides/icon_wind.png" style="position:absolute;left:8%;top:22%;width:26%;height:auto"><span class="l">Force</span><div class="d">what you <b style="color:#fff">did</b>; the model predicts the response</div></div>
+    </div>
+    <div class="effbar"><span>◀ EFFECT</span><span>CAUSE ▶</span></div>
+    <div class="vsx" data-img="assets/slides/why_kling_smoke.png" data-t="Kling Motion Brush: object mask + motion trajectory"><img src="assets/slides/why_kling_smoke.png"><span>trajectory · Kling Motion Brush</span></div>
+    <div class="vsx o" data-img="assets/slides/why_ours_smoke.png" data-t="StreamForce: wind force, changing over time"><img src="assets/slides/why_ours_smoke.png"><span>force · StreamForce</span></div>
+  </div>
+  <div class="sub grow">
+    <h3>Contributions</h3>
+    <ul class="dia">
+      <li>We introduce <b>StreamForce</b>, an autoregressive video generation framework that enables interaction through continuous force inputs.</li>
+      <li>We propose a <b>unified force representation</b> that models both local contact forces and global environmental forces within a single formulation.</li>
+      <li>We develop a <b>force-aware distillation pipeline and dataset</b> that enable autoregressive video models to learn and respond to dynamic force changes.</li>
+    </ul>
+    <div class="tiny" style="font-size:13.5px;color:var(--ink2)">16.6 FPS at 832×480, 0.6 s latency on one H200 GPU.</div>
+  </div>
+</div>
+
+<!-- ================= 2 METHOD ================= -->
+<div class="col">
+  <div class="sh">Method<button class="xbtn" data-x="met">⤢ Expand</button></div>
+  <div class="sub">
+    <h3>Controllability before causality <small>hover the steps</small></h3>
+    <div class="pipe" id="pipe" data-img="assets/slides/pipeline.jpg" data-t="StreamForce training pipeline"><img src="assets/slides/pipeline.jpg"><div class="hot"></div></div>
+    <div class="steps" id="steps">
+      <div class="step on" data-r="0,0,.475,.465"><span class="k">1</span><span><b>Unified force signal</b>; 30K fixed + 30K changing clips</span></div>
+      <div class="step" data-r=".595,.04,.4,.43"><span class="k">2</span><span><b>Bidirectional teacher</b>: ControlNet on frozen Wan2.2-5B</span></div>
+      <div class="step" data-r="0,.515,.67,.485"><span class="k">3</span><span><b>ODE init</b> with synthetic + diverse real data</span></div>
+      <div class="step" data-r=".745,.515,.255,.485"><span class="k">4</span><span><b>Self-Forcing + DMD</b> → causal few-step student</span></div>
+    </div>
+  </div>
+  <div class="sub grow fw" id="fwP">
+    <h3>Unified force representation <small><b>f</b> ∈ ℝ<sup>T×4×H×W</sup> · drag on the image</small></h3>
+    <div class="eq"><i>f<sub>t</sub></i>(<i>u,v</i>) = ( <span class="m">−1+2<i>M<sub>t</sub></i></span>, <span class="f">−1+2<i>F<sub>t</sub></i></span>, <span class="cc">cos <i>θ<sub>t</sub></i></span>, <span class="s">sin <i>θ<sub>t</sub></i></span> )</div>
+    <div class="eq sm"><span class="m"><i>M<sub>t</sub></i></span> = 1 (global) &nbsp;or&nbsp; 𝟙[(<i>u−x</i>)²+(<i>v−y</i>)² ≤ <i>r</i>²] (local)</div>
+    <canvas class="main" width="740" height="494"></canvas>
+    <div class="row">
+      <div class="seg mode"><button data-m="global">Global wind</button><button class="on" data-m="local">Local push</button></div>
+      <span class="rw">r <input type="range" class="rr" min="20" max="160" value="70"></span>
+      <span class="mono vals" style="margin-left:auto"></span>
+    </div>
+    <div class="chan">
+      <figure><canvas width="120" height="80"></canvas><figcaption><span class="hb">mask</span></figcaption></figure>
+      <figure><canvas width="120" height="80"></canvas><figcaption><span class="ha">magnitude</span> <b></b></figcaption></figure>
+      <figure><canvas width="120" height="80"></canvas><figcaption><span class="hg">cos θ</span> <b></b></figcaption></figure>
+      <figure><canvas width="120" height="80"></canvas><figcaption><span class="hv">sin θ</span> <b></b></figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 3 DATA ================= -->
+<div class="col">
+  <div class="sh">Data<button class="xbtn" data-x="dat">⤢ Expand</button></div>
+  <div class="sub">
+    <h3>Teaching the model that forces change</h3>
+    <div class="g2">
+      <div class="v" data-v="slides/data_wind_fixed" data-t="Training data: wind, fixed force"><video muted loop playsinline></video><span class="l">wind · fixed</span></div>
+      <div class="v of" data-v="slides/data_wind_change" data-t="Training data: wind, changing force"><video muted loop playsinline></video><span class="l o">wind · changing</span></div>
+      <div class="v" data-v="slides/data_point_fixed" data-t="Training data: push, fixed force"><video muted loop playsinline></video><span class="l">push · fixed</span></div>
+      <div class="v of" data-v="slides/data_point_change" data-t="Training data: push, changing force"><video muted loop playsinline></video><span class="l o">push · changing</span></div>
+    </div>
+    <div class="g2"><div class="big">30K<small>fixed-force clips (Force-Prompting)</small></div><div class="big"><span class="hl">+30K</span><small>force-changing clips (ours)</small></div></div>
+  </div>
+  <div class="sub grow">
+    <h3>Diverse initialization data</h3>
+    <div class="dfig" id="dfig">
+      <div class="dc" id="dc1"><span class="n">1</span><div class="v" style="aspect-ratio:832/480;cursor:zoom-in" data-img="assets/slides/data_pexels_2.png" data-t="Open-domain images from Pexels"><img src="assets/slides/data_pexels_2.png"></div><div class="lb">Pexels images</div></div>
+      <div class="dc" id="dc2"><span class="n">2</span><div class="v" style="aspect-ratio:832/480;background:#fff;cursor:zoom-in" data-img="assets/slides/data_annotate_local.png" data-t="Local force annotation: click object + drag arrow"><img src="assets/slides/data_annotate_local.png" style="object-fit:cover;object-position:center 40%"></div><div class="lb">+ global / local force</div></div>
+      <div class="dc" id="dc3"><span class="n">3</span><div class="mid"><img src="assets/slides/qwen.png" style="width:86%"><div class="pill" style="margin-top:4px">no force leak in caption</div></div><div class="lb">Qwen3-VL caption</div></div>
+      <div class="dc" id="dc4"><span class="n">4</span><div class="mid"><div class="tch">Bidirectional<br>Teacher</div><div class="tsteps" style="width:100%"><span>1000</span><span>750</span><span>500</span><span>250</span></div></div><div class="lb">ODE solution pairs</div></div>
+      <div class="dc w" id="dc5"><span class="n">5</span><div class="g2" style="gap:5px">
+        <div class="v" data-v="slides/data_rollout_1" data-t="Kept rollout"><video muted loop playsinline></video><span class="l" style="background:var(--green);color:#fff">✓ keep</span></div>
+        <div class="v" data-v="slides/data_rollout_2" data-t="Filtered out: largely static rollout"><video muted loop playsinline></video><span class="l k">✗ static</span></div></div>
+        <div class="ok" style="font-size:15px;padding:2px">≈ 90K usable solution pairs</div></div>
+    </div>
+    <div class="dsteps" id="dsteps">
+      <div class="ds on" data-tgt="#dc1"><span class="k">1</span><span><b>Collect</b> open-domain images (Pexels)</span></div>
+      <div class="ds" data-tgt="#dc2"><span class="k">2</span><span><b>Add forces</b>: random wind / click + drag push</span></div>
+      <div class="ds" data-tgt="#dc3"><span class="k">3</span><span><b>Caption</b> with Qwen3-VL, never leaking the force</span></div>
+      <div class="ds" data-tgt="#dc4"><span class="k">4</span><span><b>Teacher rollout</b> → ODE pairs at 4 noise levels</span></div>
+      <div class="ds" data-tgt="#dc5"><span class="k">5</span><span><b>Filter</b> out largely static rollouts</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 4 RESULTS ================= -->
+<div class="col sb">
+  <div class="sh">Results<button class="xbtn" data-x="res">⤢ Expand</button></div>
+  <div class="sub">
+    <div class="v contain" style="aspect-ratio:1920/832" data-v="web/streamforce_demo" data-full="1" data-t="Real-time interaction demo"><video muted loop playsinline></video></div>
+    <div class="fig"><b>Figure 1.</b> Real-time demo: forces are consumed <b>during</b> generation, so users steer an evolving video.</div>
+  </div>
+  <div class="sub">
+    <div style="display:flex;align-items:center;gap:8px"><h3>Gallery</h3><div class="chips" id="gchipsP" style="margin-left:auto"></div></div>
+    <div class="g3" id="ggridP"></div>
+  </div>
+  <div class="sub">
+    <h3>Same force, different responses</h3>
+    <div class="g3">
+      <div class="v" data-sync="phys" data-v="slides/phys_empty" data-t="Empty glass: faster motion"><video muted playsinline></video><span class="l">empty → faster</span></div>
+      <div class="v" data-sync="phys" data-v="slides/phys_beach" data-t="Smooth sand: travels farther"><video muted playsinline></video><span class="l">sand → farther</span></div>
+      <div class="v" data-v="slides/phys_falling_glass" data-t="Pushed past the edge: falls"><video muted loop playsinline></video><span class="l">off the edge</span></div>
+      <div class="v" data-sync="phys" data-v="slides/phys_milk" data-t="Glass with milk: slower motion"><video muted playsinline></video><span class="l">milk → slower</span></div>
+      <div class="v" data-sync="phys" data-v="slides/phys_rocks" data-t="Rough rocks: travels shorter"><video muted playsinline></video><span class="l">rocks → shorter</span></div>
+      <div class="v" data-v="web/video_examples/paper_figure_videos/Fig_5/Fig_5_object" data-t="Falls and bounces, losing energy"><video muted loop playsinline></video><span class="l">bounce</span></div>
+    </div>
+    <div class="fig"><b>Figure 2.</b> Mass, friction and gravity are <b>never given</b> to the model — they emerge from priors + varied data.</div>
+  </div>
+</div>
+
+<!-- ================= 5 EVALUATION ================= -->
+<div class="col">
+  <div class="sh">Experiments<button class="xbtn" data-x="eva">⤢ Expand</button></div>
+  <div class="sub">
+    <div style="display:flex;align-items:center;gap:6px"><h3>vs. baselines</h3><button class="btn" id="cBigP" style="margin-left:auto">⤢ side by side</button></div>
+    <div class="chips" id="cchipsP"></div>
+    <div class="g2" id="cgridP"></div>
+  </div>
+  <div class="sub">
+    <div style="display:flex;align-items:center;gap:6px"><h3>User study</h3><div class="seg" id="ssegP" style="margin-left:auto"><button data-s="preserve">preserved</button><button class="on" data-s="change">changing</button></div></div>
+    <div class="legend" id="slegP"></div>
+    <div class="g2" style="gap:12px">
+      <div><div class="bars" id="bGP"></div><div class="xl"><div>Force</div><div>Physics</div><div>Visual</div></div><div class="tiny" style="text-align:center">Global</div></div>
+      <div><div class="bars" id="bLP"></div><div class="xl"><div>Force</div><div>Physics</div><div>Visual</div></div><div class="tiny" style="text-align:center">Local</div></div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Time to first frame <small>log scale</small></h3>
+    <div id="latP"></div>
+    <div class="fps"><span>Throughput</span><b>16.6 FPS</b><span>streaming, 1×H200</span><i>baselines are offline: nothing plays until the whole clip is done</i></div>
+  </div>
+  <div class="sub grow">
+    <h3>Ablations <small>click a row to play</small></h3>
+    <table class="bk">
+      <thead><tr><th>Setting</th><th>Global</th><th>Local</th><th></th></tr><tr><th colspan="4" style="font-weight:400;font-style:italic;font-size:12.5px;color:var(--muted)">user study (%) / Physics-IQ score</th></tr></thead>
+      <tbody>
+        <tr class="clk" data-ab="change"><td>w/o force-change data</td><td>15.2</td><td>0.0</td><td class="play">▶</td></tr>
+        <tr class="ours clk" data-ab="change"><td>Ours</td><td>71.7</td><td>88.6</td><td></td></tr>
+        <tr class="clk" data-ab="diverse"><td>w/o diverse data</td><td>27.82</td><td>20.50</td><td class="play">▶</td></tr>
+        <tr class="ours clk" data-ab="diverse"><td>Ours</td><td>40.99</td><td>46.31</td><td></td></tr>
+        <tr><td>Separate models</td><td>41.79</td><td>47.38</td><td></td></tr>
+        <tr class="ours"><td>Unified (teacher)</td><td>42.13</td><td>49.99</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<div class="foot">
+  <span>Interactive Discussion · SIGGRAPH Asia 2026, Kuala Lumpur</span><span class="sep">|</span>
+  <span>neu-3dvi.github.io/StreamForce · arXiv:2606.07508</span><span class="sep">|</span>
+  <span style="font-style:normal;font-size:14px">click any figure to enlarge · <kbd>⤢ Expand</kbd> for details · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close</span>
+</div>
+
+<!-- ================= EXPAND OVERLAY ================= -->
+<div id="xp"><div class="box">
+  <div class="bar"><div class="st" id="xpTitle"></div><div class="tabs" id="xpTabs"></div>
+    <button class="nb" id="xpPrev">‹</button><button class="nb" id="xpNext">›</button><button class="nb x" id="xpClose">✕</button></div>
+  <div class="pages">
+
+  <!-- ---------- MOTIVATION ---------- -->
+  <section class="xpage" data-sec="mot" data-tab="Generator vs. world model">
+    <h1>From video generator to interactive world model</h1>
+    <div class="lead">Conditioning happens <b>before</b> the world exists. Interaction happens <b>while it runs</b>.</div>
+    <div class="body" style="flex-direction:column;gap:20px">
+      <div style="display:flex;gap:24px;align-items:center">
+        <div class="c" style="flex:1;gap:6px"><div class="v" style="aspect-ratio:16/9" data-v="slides/sora_tokyo_walk" data-full="1" data-t="Video generator (OpenAI Sora)"><video muted loop playsinline></video><span class="l">Video generator</span></div>
+          <div class="cap"><b>Sora, Veo, Kling, Wan …</b> — a render: all decisions made up front</div></div>
+        <div class="arr" style="font-size:46px">➜</div>
+        <div class="c" style="flex:1;gap:6px"><div class="v" style="aspect-ratio:16/9" data-v="slides/genie_world" data-full="1" data-t="World model (Google DeepMind Genie)"><video muted loop playsinline></video><span class="l o">World model</span></div>
+          <div class="cap"><b>Genie, Cosmos, GAIA …</b> — a world you can act on</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:24px">
+        <div class="box2"><span class="tag" style="margin-bottom:10px">Video generator</span><div class="fl" style="margin-top:10px"><div class="node dim">text / image /<br>camera / trajectory</div><div class="arr">→</div><div class="node dim">one offline pass<br><b>~40 s</b></div><div class="arr">→</div><div class="node dim">finished<br>5 s video</div></div></div>
+        <div class="box2 o"><span class="tag o">World model</span><div class="fl" style="margin-top:10px"><div class="node">image</div><div class="arr">→</div><div class="node">chunk</div><div class="arr">→</div><div class="node a">act</div><div class="arr">→</div><div class="node">chunk</div><div class="arr">→</div><div class="node a">act</div><div class="arr">→</div><div class="node">chunk</div><div class="arr">⋯</div></div>
+          <div class="cap">every action is chosen based on the outcome of the last one</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="xpage" data-sec="mot" data-tab="What is missing">
+    <h1>Two ingredients to close the action–generation loop</h1>
+    <div class="body" style="flex-direction:column;gap:14px;margin-top:12px">
+      <div class="fl" style="justify-content:center">
+        <div class="node" style="min-width:200px;font-weight:700">world state <i>s<sub>t</sub></i></div><div class="arr">→</div><div class="node" style="min-width:160px">observe</div><div class="arr">→</div>
+        <div class="node a" style="min-width:240px">agent / human<br>chooses action <i>a<sub>t</sub></i></div><div class="arr">→</div><div class="node a" style="min-width:200px">predict <i>s<sub>t+1</sub></i></div><div class="arr">↻</div></div>
+      <div class="miss">
+        <div class="mi" style="grid-row:1"><div class="v contain" style="aspect-ratio:1522/325" data-img="assets/slides/why_kling_smoke.png" data-t="Kling Motion Brush"><img src="assets/slides/why_kling_smoke.png"></div></div>
+        <div class="mi" style="grid-row:2"><div class="v contain" style="aspect-ratio:2354/464" data-img="assets/slides/why_fp_smoke.png" data-t="Force-Prompting: bidirectional model"><img src="assets/slides/why_fp_smoke.png"></div></div>
+        <div class="mi o" style="grid-row:3"><div class="v contain" style="aspect-ratio:2262/442" data-img="assets/slides/teaser_smoke.png" data-t="StreamForce vs. Force-Prompting"><img src="assets/slides/why_ours_smoke.png"></div></div>
+        <div class="box2 mt" style="grid-row:1;grid-column:2"><div><span class="tag">① Action space</span></div>
+          <h3>Force as the interaction space</h3>
+          <p>Trajectory control asks for an <b>object mask + a hand-drawn path</b>: the user must already know the outcome, and smoke has no path to draw.</p>
+          <p>A force only says <b class="hl">what you did</b>; the model predicts how the scene responds.</p></div>
+        <div class="box2 mt" style="grid-row:2 / span 2;grid-column:2"><div><span class="tag">② Causal generation</span></div>
+          <h3>Force-Prompting → StreamForce: three gaps</h3>
+          <div class="gaprow"><div class="bad">Two models for two force types</div><div class="ar">➜</div><div class="good">One unified force representation</div></div>
+          <div class="gaprow"><div class="bad">Constant force conditions</div><div class="ar">➜</div><div class="good">Changing force conditions</div></div>
+          <div class="gaprow"><div class="bad">Offline, bidirectional generation</div><div class="ar">➜</div><div class="good">Interactive streaming generation</div></div>
+          <p style="font-size:17px">StreamForce: causal, <b>16.6 FPS</b>, <b>0.6 s</b> to first frame. The force can change while the video is generated.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="xpage" data-sec="mot" data-tab="Effect vs. cause">
+    <h1>Almost every control signal specifies the <span class="hb">effect</span></h1>
+    <div class="lead">Asking a user for the outcome is strange — it <b>is</b> the answer. What if we specify the <b class="hl">cause</b> instead?</div>
+    <div class="body" style="flex-direction:column;gap:0;margin-top:16px">
+      <div style="display:flex;gap:20px;flex:none">
+        <div class="xctrl"><h3>Text</h3><div class="qq">“a gust of wind blows the smoke to the right”</div><div class="im"><img src="assets/slides/smoke.png"></div><div class="vv">Intuitive, but coarse — <b>no spatial or temporal precision</b></div></div>
+        <div class="xctrl"><h3>Camera</h3><div class="qq" style="font-style:normal">orbit / dolly / pan the viewpoint</div><div class="im"><img src="assets/slides/smoke.png"><svg viewBox="0 0 888 434" preserveAspectRatio="xMidYMid slice"><path d="M120 330 Q444 200 770 330" stroke="#5b8de0" stroke-width="10" fill="none" stroke-dasharray="22 14"/></svg></div><div class="vv">Moves <b>the observer</b>, not the world</div></div>
+        <div class="xctrl"><h3>Motion trajectory</h3><div class="qq" style="font-style:normal">determine where things should go</div><div class="im"><img src="assets/slides/smoke.png"><svg viewBox="0 0 888 434" preserveAspectRatio="xMidYMid slice"><path d="M330 300 C380 230 430 270 480 190 S600 120 690 90" stroke="#f3b94d" stroke-width="10" fill="none"/><circle cx="330" cy="300" r="14" fill="#f3b94d"/></svg></div><div class="vv">Expressive — but <b>you must already know the outcome</b></div></div>
+        <div class="xctrl f"><h3>Force</h3><div class="qq" style="font-style:normal">only needs what you <b>did</b> to the scene</div><div class="im"><img src="assets/slides/smoke.png"><img src="assets/slides/icon_wind.png" style="position:absolute;left:6%;top:22%;width:26%;height:auto"></div><div class="vv">Specifies the <b class="hl">cause</b>; the model predicts the response</div></div>
+      </div>
+      <div class="xeff" style="margin-top:14px"><span>◀ SPECIFY THE EFFECT</span><span>SPECIFY THE CAUSE ▶</span></div>
+      <div style="display:flex;gap:24px;flex:1;min-height:0;margin-top:18px">
+        <div class="box2" style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"><h3>Why force? ① The same action, different outcomes</h3>
+          <div style="flex:1;min-height:0;display:flex;justify-content:center"><img src="assets/slides/why_same_action.png" style="height:100%;max-width:100%;object-fit:contain;border-radius:8px;cursor:zoom-in" data-img="assets/slides/why_same_action.png" data-t="Same push: empty glass vs. glass with milk"></div>
+          <p>Same push on an empty glass vs. one with milk. A trajectory would need <b>two different paths</b> drawn by hand; a force is just the push.</p></div>
+        <div class="box2" style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"><h3>② Some phenomena have no trajectory</h3>
+          <div style="flex:1;min-height:0;display:flex;justify-content:center"><img src="assets/slides/why_ours_smoke.png" style="height:100%;max-width:100%;object-fit:contain;border-radius:8px;cursor:zoom-in" data-img="assets/slides/why_ours_smoke.png" data-t="Wind on smoke"></div>
+          <p>What, exactly, is the trajectory of <b>smoke</b>? A wind force is natural; the model decides how the smoke moves.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- METHOD ---------- -->
+  <section class="xpage" data-sec="met" data-tab="Pipeline">
+    <h1>Multi-stage training: controllability before causality</h1>
+    <div class="lead">First learn to <b>control</b> with a bidirectional teacher, then convert it into a <b>causal</b> streaming student.</div>
+    <div class="body" style="flex-direction:column;gap:16px;margin-top:16px">
+     <div style="display:flex;gap:22px;flex:none">
+      <div style="width:1330px;flex:none"><div class="pipe" id="pipeX" style="cursor:default"><img src="assets/slides/pipeline.jpg"><div class="hot"></div></div></div>
+      <div class="xsteps all" style="flex:1;justify-content:space-between" id="stepsX">
+        <div class="xstep on" data-r="0,0,.475,.465"><div class="t"><i>1</i>Unified force signal + changing-force data</div><div class="d">Global & local forces share one pixel-aligned force map. Blender clips: <b>30K fixed-force + 30K force-changing</b>, mixed in one training set.</div></div>
+        <div class="xstep" data-r=".595,.04,.4,.43"><div class="t"><i>2</i>Bidirectional teacher</div><div class="d">One <b>ControlNet</b> on a frozen <b>Wan2.2-5B TI2V</b>, full attention, rectified-flow loss. Learns force → motion without causal constraints.</div></div>
+        <div class="xstep" data-r="0,.515,.67,.485"><div class="t"><i>3</i>ODE initialization</div><div class="d">Teacher integrates the probability-flow ODE; the student regresses clean latents from per-chunk noise levels — on <b>synthetic + diverse real</b> image–force trajectories.</div></div>
+        <div class="xstep" data-r=".745,.515,.255,.485"><div class="t"><i>4</i>Self-Forcing distillation</div><div class="d">Chunk-wise autoregressive rollout with KV cache, trained with <b>DMD</b> (reverse KL; critic updated 5:1). Few-step, causal attention → <b>16.6 FPS</b>.</div></div>
+      </div>
+     </div>
+     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;flex:1;min-height:0">
+        <div class="box2"><h3>Why distill?</h3><p>Bidirectional denoising needs the <b>whole force sequence up front</b>. A causal student only attends to its chunk + cached past, so forces can change mid-generation.</p></div>
+        <div class="box2"><h3>Why ODE init?</h3><p>DMD directly on a causal student is unstable (architecture gap). Regressing teacher ODE solutions gives a <b>stable start</b>.</p></div>
+        <div class="box2"><h3>Why Self-Forcing?</h3><p>Training on its <b>own rollouts</b> closes the train/test gap of autoregression → stable, interactive sequences.</p></div>
+     </div>
+    </div>
+  </section>
+
+  <section class="xpage" data-sec="met" data-tab="Force representation (try it)">
+    <h1>Unified force representation</h1>
+    <div class="lead">Where? How hard? Which direction? — <b>one representation, different spatial scope.</b> <span class="ha">Drag on the image.</span></div>
+    <div class="body fw" id="fwX" style="gap:34px">
+      <div class="c" style="width:930px;flex:none;gap:12px">
+        <canvas class="main" width="930" height="620" style="width:930px;height:620px"></canvas>
+        <div class="row"><div class="seg mode"><button data-m="global">Global (wind)</button><button class="on" data-m="local">Local (push)</button></div>
+          <span class="rw">radius r <input type="range" class="rr" min="20" max="180" value="80"></span><span class="mono vals" style="margin-left:auto"></span></div>
+      </div>
+      <div class="c" style="flex:1;gap:18px">
+        <div class="box2"><div class="eq"><i>f<sub>t</sub></i>(<i>u,v</i>) = ( <span class="m">−1+2<i>M<sub>t</sub></i>(<i>u,v</i>)</span>, <span class="f">−1+2<i>F<sub>t</sub></i></span>, <span class="cc">cos <i>θ<sub>t</sub></i></span>, <span class="s">sin <i>θ<sub>t</sub></i></span> )</div>
+          <div class="eq sm" style="margin-top:6px"><span class="m"><i>M<sub>t</sub></i></span> = 1 (global) &nbsp;|&nbsp; 𝟙[(<i>u−x</i>)²+(<i>v−y</i>)² ≤ <i>r</i>²] (local), &nbsp;<i>F<sub>t</sub></i>∈[0,1], <i>θ<sub>t</sub></i>∈[0,2π)</div>
+          <div class="eq sm">stacked over time: <b>f</b> ∈ ℝ<sup>T×4×H×W</sup> → ControlNet</div></div>
+        <div class="chan" style="grid-template-columns:1fr 1fr;gap:12px;width:78%;align-self:center">
+          <figure><canvas width="240" height="160"></canvas><figcaption><span class="hb">mask</span></figcaption></figure>
+          <figure><canvas width="240" height="160"></canvas><figcaption><span class="ha">magnitude</span> <b></b></figcaption></figure>
+          <figure><canvas width="240" height="160"></canvas><figcaption><span class="hg">cos θ</span> <b></b></figcaption></figure>
+          <figure><canvas width="240" height="160"></canvas><figcaption><span class="hv">sin θ</span> <b></b></figcaption></figure>
+        </div>
+        <div class="cap">Prior work used <b>separate models and disjoint encodings</b>. Here both force types share one tensor — multiple disks give <b>multi-force, part-level</b> control.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- DATA ---------- -->
+  <section class="xpage" data-sec="dat" data-tab="Force-changing data">
+    <h1>Teaching the model that forces change</h1>
+    <div class="lead">Time-varying force responsiveness is not an inference-time trait — <b>it comes from the data and training.</b></div>
+    <div class="body" style="gap:28px">
+      <div style="width:1220px;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start">
+        <div class="v" data-v="slides/data_wind_fixed" data-full="1"><video muted loop playsinline></video><span class="l">wind · fixed</span></div>
+        <div class="v of" data-v="slides/data_wind_change" data-full="1"><video muted loop playsinline></video><span class="l o">wind · changing</span></div>
+        <div class="v" data-v="slides/data_point_fixed" data-full="1"><video muted loop playsinline></video><span class="l">push · fixed</span></div>
+        <div class="v of" data-v="slides/data_point_change" data-full="1"><video muted loop playsinline></video><span class="l o">push · changing</span></div>
+        <div class="tiny" style="font-size:16px;text-align:center">left: force held constant</div><div class="tiny" style="font-size:16px;text-align:center;color:var(--ours)">right: magnitude / direction changes mid-sequence</div>
+      </div>
+      <div class="c" style="flex:1;gap:16px;justify-content:space-between">
+        <div class="box2" style="text-align:center"><div style="font-family:var(--serif);font-size:48px;font-weight:700">30K</div><p>fixed-force clips<br>Force-Prompting pipeline (Blender)</p></div>
+        <div class="box2 o" style="text-align:center"><div style="font-family:var(--serif);font-size:48px;font-weight:700" class="hl">+ 30K</div><p><b>force-changing clips (ours)</b><br>magnitude and/or direction varies within one sequence</p></div>
+        <div class="box2"><p>Global + local examples are mixed into <b>one unified training set</b>; objects vary in shape, material, mass and surface roughness, which is where the <b class="hl">emergent mass / friction behavior</b> comes from.</p></div>
+        <div class="box2" style="display:flex;align-items:center;gap:14px"><p style="flex:1">Without it, the student <b>ignores force changes</b>: 15.2% / 0% → 71.7% / 88.6% in the user study.</p><button class="bigbtn g" data-ablgo="change">▶ Ablation</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="xpage" data-sec="dat" data-tab="Diverse initialization pipeline">
+    <h1>Building diverse initialization data</h1>
+    <div class="lead" style="color:var(--red)">From diverse open-domain images to force-conditioned ODE solution pairs.</div>
+    <div class="body" style="gap:24px;margin-top:14px">
+      <div class="dp2 dfig" id="dfigX">
+        <div class="ln"></div>
+        <div class="st" id="dx1" style="flex:1"><h4>1. Collect images</h4><div class="bx">
+          <div class="sv" style="font-size:27px">Pexels images</div>
+          <img src="assets/slides/data_pexels_1.png" class="ph"><img src="assets/slides/data_pexels_2.png" class="ph"><img src="assets/slides/data_pexels_3.png" class="ph">
+          <div class="sv sm">wide scene + object queries</div></div></div>
+        <div class="st" id="dx2" style="flex:1.3"><h4>2. Add forces</h4><div class="bx">
+          <div class="sv gl" style="align-self:flex-start">Global</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:14px"><img src="assets/slides/icon_360.png" style="width:40%"><img src="assets/slides/icon_wind.png" style="width:44%"></div>
+          <div class="sv sm">Random direction &amp; magnitude</div>
+          <div class="sv lc" style="align-self:flex-start;margin-top:6px">Local</div>
+          <img src="assets/slides/data_annotate_local.png" class="ph" style="cursor:zoom-in" data-img="assets/slides/data_annotate_local.png" data-t="Local force annotation tool">
+          <div class="sv sm">click object + drag arrow</div></div></div>
+        <div class="st" id="dx3" style="flex:1.22"><h4>3. Caption generation</h4><div class="bx">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;text-align:center;align-items:center">
+            <div class="sv gl">Global</div><div class="sv lc">Local</div>
+            <div class="sv it">image</div><div class="sv it">image &amp;<br>object</div></div>
+          <svg class="dn" viewBox="0 0 60 90"><path d="M20 4 H40 V52 H54 L30 84 L6 52 H20 Z" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <div class="qw"><img src="assets/slides/qwen_mark.png"><span>Qwen3-VL</span></div>
+          <div class="sv sm">Generate a caption<br>consistent with the image</div>
+          <div class="rp">Do NOT leak<br>force direction,<br>magnitude or<br>specific location</div></div></div>
+        <div class="st" id="dx4" style="flex:1"><h4>4. Teacher rollout</h4><div class="bx">
+          <div class="sv it" style="font-size:24px">image–force pairs</div>
+          <svg class="dn" viewBox="0 0 60 90"><path d="M20 4 H40 V52 H54 L30 84 L6 52 H20 Z" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <div class="sv" style="font-size:31px;line-height:1.15">Bidirectional<br>Teacher</div>
+          <div class="sv sm" style="color:var(--muted)">Generate<br>ODE solution pairs</div>
+          <div class="cards"><div></div><div></div><div></div></div>
+          <div class="sv sm">ODE trajectories:<br>[1000, 750, 500, 250]</div></div></div>
+        <div class="st" id="dx5" style="flex:1"><h4>5. Filter</h4><div class="bx">
+          <div class="fv"><div class="v" data-v="slides/data_rollout_1" data-full="1" data-t="Kept rollout"><video muted loop playsinline></video></div><img src="assets/slides/icon_check.png"></div>
+          <div class="fv"><div class="v" data-v="slides/data_rollout_2" data-full="1" data-t="Filtered: largely static"><video muted loop playsinline></video></div><img src="assets/slides/icon_cross.png"></div>
+          <div class="qw"><img src="assets/slides/qwen_mark.png"><span>Qwen3-VL</span></div>
+          <div class="sv sm">Checks for largely<br>static rollouts</div>
+          <div class="rp" style="font-size:24px">~90K usable<br>solution pairs</div></div></div>
+      </div>
+      <div class="xsteps" style="width:290px;flex:none;justify-content:center" id="dstepsX">
+        <div class="xstep on" data-tgt="#dx1"><div class="t"><i>1</i>Collect images</div><div class="d">Open-domain <b>Pexels</b> photos from wide-scene and object queries, to escape the synthetic Blender domain.</div></div>
+        <div class="xstep" data-tgt="#dx2"><div class="t"><i>2</i>Add forces</div><div class="d"><b>Global:</b> random wind direction &amp; magnitude. <b>Local:</b> click an object and drag an arrow in our annotation tool.</div></div>
+        <div class="xstep" data-tgt="#dx3"><div class="t"><i>3</i>Caption generation</div><div class="d"><b>Qwen3-VL</b> writes a caption consistent with the image, and must <b>not leak</b> force direction, magnitude or location.</div></div>
+        <div class="xstep" data-tgt="#dx4"><div class="t"><i>4</i>Teacher rollout</div><div class="d">The force-aware <b>bidirectional teacher</b> generates ODE trajectories; we keep latents at steps 1000 / 750 / 500 / 250.</div></div>
+        <div class="xstep" data-tgt="#dx5"><div class="t"><i>5</i>Filter</div><div class="d">Qwen3-VL drops <b>largely static</b> rollouts → <b>~90K</b> usable solution pairs for ODE init.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- RESULTS ---------- -->
+  <section class="xpage" data-sec="res" data-tab="Real-time demo">
+    <h1>Force control, in real time</h1>
+    <div class="body" style="flex-direction:column;gap:10px;margin-top:14px;align-items:center">
+      <div class="v contain" style="aspect-ratio:1920/832;width:1660px" data-v="web/streamforce_demo" data-full="1"><video muted loop playsinline></video></div>
+      <div class="cap" style="font-size:20px">Starting from an image and a prompt, draw an arrow to push an object, or apply wind — and <b>change the force on the fly</b> as the video unfolds.</div>
+    </div>
+  </section>
+
+  <section class="xpage" data-sec="res" data-tab="Gallery">
+    <div style="display:flex;align-items:flex-end;gap:24px"><div><h1>Open-domain global & local forces</h1><div class="lead">Arrows visualize the force input; changing length = changing magnitude over time.</div></div>
+      <div class="chips" id="gchipsX" style="margin-left:auto"></div></div>
+    <div class="body" style="margin-top:18px"><div class="g3" id="ggridX" style="grid-template-columns:repeat(5,1fr);width:100%;gap:12px;align-content:start"></div></div>
+  </section>
+
+  <section class="xpage" data-sec="res" data-tab="Physical understanding">
+    <h1>Same force, different responses</h1>
+    <div class="lead">Force specifies the intervention — the motion also depends on the scene. <b>Mass, friction and gravity are never given to the model.</b></div>
+    <div class="body" style="gap:22px">
+      <div class="c" style="flex:1;gap:10px"><span class="tag" style="align-self:flex-start">Object properties · mass</span>
+        <div class="v" data-sync="physX" data-v="slides/phys_empty" data-full="1"><video muted playsinline></video><span class="l">Empty glass → faster</span></div>
+        <div class="v" data-sync="physX" data-v="slides/phys_milk" data-full="1"><video muted playsinline></video><span class="l">With milk → slower</span></div></div>
+      <div class="c" style="flex:1;gap:10px"><span class="tag" style="align-self:flex-start">Surface properties · friction</span>
+        <div class="v" data-sync="physX" data-v="slides/phys_beach" data-full="1"><video muted playsinline></video><span class="l">Smooth sand → travels farther</span></div>
+        <div class="v" data-sync="physX" data-v="slides/phys_rocks" data-full="1"><video muted playsinline></video><span class="l">Rough rocks → travels shorter</span></div></div>
+      <div class="c" style="flex:1;gap:10px"><span class="tag" style="align-self:flex-start">Scene geometry · gravity</span>
+        <div class="v" data-v="slides/phys_falling_glass" data-full="1"><video muted loop playsinline></video><span class="l">Pushed off the edge → falls</span></div>
+        <div class="v" data-v="web/video_examples/paper_figure_videos/Fig_5/Fig_5_object" data-full="1"><video muted loop playsinline></video><span class="l">Falls & bounces, losing energy</span></div></div>
+    </div>
+  </section>
+
+  <!-- ---------- EXPERIMENTS ---------- -->
+  <section class="xpage" data-sec="eva" data-tab="Qualitative comparison">
+    <div style="display:flex;align-items:flex-end;gap:24px"><h1>Same image, same force, four methods</h1><div class="chips" id="cchipsX" style="margin-left:auto"></div></div>
+    <div class="body" style="gap:26px;margin-top:18px">
+      <div class="g2" id="cgridX" style="width:1240px;flex:none;gap:12px;align-content:start"></div>
+      <div class="c" style="flex:1;gap:14px">
+        <div class="box2"><h3 id="cTitleX"></h3><p id="cDescX"></p></div>
+        <div class="box2"><p><b>Wan2.2 TI2V</b> — force described in text<br><b>Force-Prompting</b> — bidirectional, retrained on Wan2.2-5B<br><b>Kling 1.5 Motion Brush</b> — brush + trajectory<br><b class="hl">StreamForce</b> — causal, streaming</p></div>
+        <button class="bigbtn g" id="cReplayX" style="align-self:flex-start">↺ Replay in sync</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="xpage" data-sec="eva" data-tab="User study">
+    <div style="display:flex;align-items:flex-end;gap:24px"><div><h1>Users prefer StreamForce — most when forces change</h1><div class="lead">Perceptual study on 40 Pexels image–force cases.</div></div>
+      <div class="seg" id="ssegX" style="margin-left:auto"><button data-s="preserve">Force preserved</button><button class="on" data-s="change">Force changes</button></div></div>
+    <div class="body" style="gap:36px">
+      <div class="c" style="flex:1"><div style="font-family:var(--serif);font-size:26px;font-weight:700">Global force</div><div class="xbars" id="bGX"></div><div class="xxl"><div>Force adherence</div><div>Realistic physics</div><div>Visual quality</div></div></div>
+      <div class="c" style="flex:1"><div style="font-family:var(--serif);font-size:26px;font-weight:700">Local force</div><div class="xbars" id="bLX"></div><div class="xxl"><div>Force adherence</div><div>Realistic physics</div><div>Visual quality</div></div></div>
+      <div class="c" style="width:360px;flex:none;gap:14px"><div class="legend" id="slegX" style="flex-direction:column;gap:8px"></div>
+        <div class="box2"><h3>Magnitude response</h3><p style="margin-bottom:8px">Does a bigger force look bigger?</p>
+          <table class="bk" style="font-size:18px"><thead><tr><th></th><th>Global</th><th>Local</th></tr></thead><tbody><tr><td>Wan2.2 TI2V</td><td>0%</td><td>0%</td></tr><tr><td>Force-Prompt</td><td>16.7%</td><td>20.0%</td></tr><tr class="ours"><td>Ours</td><td>88.9%</td><td>78.0%</td></tr></tbody></table></div>
+        <div class="cap" style="font-size:15px">“–”: Kling Motion Brush does not support global forces.</div></div>
+    </div>
+  </section>
+
+  <section class="xpage" data-sec="eva" data-tab="Latency & Physics-IQ">
+    <h1>~70× faster to first frame, competitive physics</h1>
+    <div class="body" style="gap:34px">
+      <div class="c" style="flex:1.05"><div class="box2" style="flex:1"><h3>Time to first frame <span style="font-weight:400;font-size:18px;color:var(--muted)">(log scale, lower is better)</span></h3><div id="latX" style="margin-top:20px"></div>
+        <div class="fps" style="font-size:17px;padding:10px 16px;margin-top:10px;gap:4px 14px"><span>StreamForce throughput</span><b style="font-size:30px">16.6 FPS</b><span>chunk-wise causal streaming, 1×H200, 832×480</span><i style="font-size:15px">Baselines are bidirectional and offline: the whole clip is generated jointly before the first frame can be shown.</i></div>
+        <p style="font-size:15px;margin-top:8px">Non-streaming: first frame = whole clip. †hosted web UI incl. queueing. MotionStream (trajectory control, reported): 0.4–1 s, 24–29 FPS.</p></div></div>
+      <div class="c" style="flex:1"><div class="box2" style="flex:1;background:#fff"><h3>Physics-IQ <span style="font-weight:400;font-size:18px;color:var(--muted)">(40 real recorded force videos)</span></h3>
+        <table class="bk" style="margin-top:12px"><thead><tr><th rowspan="2">Method</th><th colspan="3">Global</th><th colspan="3">Local</th></tr><tr><th>ST-IoU↑</th><th>MSE↓</th><th>Score↑</th><th>ST-IoU↑</th><th>MSE↓</th><th>Score↑</th></tr></thead>
+          <tbody><tr><td>Force-Prompt</td><td>0.496</td><td>0.012</td><td>40.87</td><td>0.373</td><td>0.006</td><td>44.29</td></tr><tr><td>Wan2.2 TI2V</td><td>0.450</td><td>0.015</td><td>37.92</td><td>0.300</td><td>0.017</td><td>35.21</td></tr><tr class="ours"><td>Ours</td><td>0.532</td><td>0.011</td><td>40.99</td><td>0.542</td><td>0.005</td><td>46.31</td></tr></tbody></table>
+        <p style="margin-top:16px">On <b>global</b> forces the margin is slight (40.99 vs 40.87) and Force-Prompting leads spatial IoU — the cost of trading fixed-force adherence for responsiveness to change. The clearer gain is on <b>local</b> forces.</p></div></div>
+    </div>
+  </section>
+
+  <section class="xpage" data-sec="eva" data-tab="Ablation: force-changing data" id="xAblChange">
+    <h1>Without force-changing data, changes are ignored</h1>
+    <div class="lead">Same input, the force changes mid-rollout. The interface alone isn’t enough — <b>the model must be taught to respond</b>.</div>
+    <div class="body" style="flex-direction:column;gap:18px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+        <div class="v" data-sync="a1" data-v="slides/abl_wo_change" data-full="1"><video muted playsinline></video><span class="l">w/o force-changing data</span></div>
+        <div class="v of" data-sync="a1" data-v="slides/abl_w_change" data-full="1"><video muted playsinline></video><span class="l o">w/ force-changing data (ours)</span></div></div>
+      <div class="bign" style="width:1100px;align-self:center">
+        <div class="k"><div class="l">User study · global force change</div><div class="rw"><span class="from">15.2%</span><span class="ar">➜</span><span class="to">71.7%</span></div></div>
+        <div class="k"><div class="l">User study · local force change</div><div class="rw"><span class="from">0%</span><span class="ar">➜</span><span class="to">88.6%</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="xpage" data-sec="eva" data-tab="Ablation: diverse data" id="xAblDiverse">
+    <h1>Synthetic-only distillation narrows the visual domain</h1>
+    <div class="lead">Without diverse image–force data, the student <b>overfits to synthetic scenes</b>.</div>
+    <div class="body" style="flex-direction:column;gap:18px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+        <div class="v" data-sync="a2" data-v="slides/abl_wo_diverse" data-full="1"><video muted playsinline></video><span class="l">w/o diverse data</span></div>
+        <div class="v of" data-sync="a2" data-v="slides/abl_w_diverse" data-full="1"><video muted playsinline></video><span class="l o">w/ diverse data (ours)</span></div></div>
+      <div class="bign" style="width:1100px;align-self:center">
+        <div class="k"><div class="l">Physics-IQ · global</div><div class="rw"><span class="from">27.82</span><span class="ar">➜</span><span class="to">40.99</span></div></div>
+        <div class="k"><div class="l">Physics-IQ · local</div><div class="rw"><span class="from">20.50</span><span class="ar">➜</span><span class="to">46.31</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="xpage" data-sec="eva" data-tab="Ablation: representation">
+    <h1>One unified model beats two specialized ones</h1>
+    <div class="lead">Physics-IQ score of the bidirectional teacher — sharing global & local data helps both.</div>
+    <div class="body" style="gap:34px">
+      <div class="box2" style="flex:1.3;background:#fff" id="ablRepX"></div>
+      <div class="c" style="flex:1;gap:14px">
+        <div class="box2"><h3>F-Prompt Rep.</h3><p>Force-Prompting’s encoding (disjoint global/local formats), in one model.</p></div>
+        <div class="box2"><h3>Separate</h3><p>Two models — one for global, one for local force (as in prior work).</p></div>
+        <div class="box2 o"><h3 class="hl">Ours</h3><p>A single pixel-aligned masked force map <b>(mask, magnitude, cos θ, sin θ)</b>.</p></div>
+        <div class="box2"><h3>Outlook</h3><p>Physically grounded metric forces · deformables & fluids · persistent, long-horizon world modeling.</p></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</div></div>
+
+<div id="lb"><div class="x">click or Esc to close</div><div class="ttl2"></div><div class="items"></div><div class="dsc"></div></div>
+
+</div></div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const P=$('#poster');
+const fit=()=>P.style.transform=`scale(${Math.min(innerWidth/1920,innerHeight/1080)})`;addEventListener('resize',fit);fit();
+const TH=p=>'assets/thumbs/'+p.replace(/\//g,'_')+'.mp4', FULL=p=>'assets/'+p+'.mp4';
+
+/* ---------- video helpers ---------- */
+function hydrate(root,play=true){$$('.v[data-v]',root).forEach(el=>{const v=$('video',el);if(!v)return;
+  if(!v.getAttribute('src')){v.src=el.dataset.full?FULL(el.dataset.v):TH(el.dataset.v);v.preload='auto';}
+  if(play&&!el.dataset.sync)v.play().catch(()=>{});});}
+function sync(root,g){const vs=$$(`.v[data-sync="${g}"] video`,root);let done=0;vs.forEach(v=>{v.onended=()=>{if(++done>=vs.length){done=0;setTimeout(()=>vs.forEach(x=>{x.currentTime=0;x.play().catch(()=>{});}),350);}};v.currentTime=0;v.play().catch(()=>{});});}
+function syncAll(root){const gs=new Set($$('.v[data-sync]',root).map(e=>e.dataset.sync));gs.forEach(g=>sync(root,g));}
+function pauseIn(root){$$('video',root).forEach(v=>v.pause());}
+
+/* ---------- gallery factory ---------- */
+const E='web/video_examples/';
+const G=[[E+'global_preserve_examples/11','global'],[E+'global_preserve_examples/27','global'],[E+'global_preserve_examples/38','global'],[E+'global_preserve_examples/45','global'],
+ [E+'global_preserve_examples/75','global'],[E+'global_preserve_examples/95','global'],[E+'global_preserve_examples/128','global'],
+ [E+'global_change_examples/13','global change'],[E+'global_change_examples/104','global change'],
+ [E+'local_preserve_examples/21','local'],[E+'local_preserve_examples/28','local'],[E+'local_preserve_examples/110','local'],[E+'local_preserve_examples/166','local'],
+ [E+'local_change_examples/111','local change'],[E+'local_change_examples/234','local change'],
+ ['slides/fav_chinese_painting','fav','Chinese painting'],['slides/fav_glass_water','fav','Glass of water'],['slides/t_push','fav change','Two forces · T-push']];
+const HI=[15,16,17,7,13,0,2,10,8,14,9,4];
+function mkGallery(chips,grid,max,full){
+  const F=[['hi','Highlights'],['global','Global'],['local','Local'],['change','Force changes']];
+  if(!max)F[0]=['all','All'];
+  chips.innerHTML=F.map(([k,n],i)=>`<button class="chip ${i?'':'on'}" data-f="${k}">${n}</button>`).join('');
+  function show(f){$$('.chip',chips).forEach(c=>c.classList.toggle('on',c.dataset.f===f));
+    let L=f==='hi'?HI.map(i=>G[i]):f==='all'?G:G.filter(g=>g[1].includes(f)&&(f==='change'||!g[1].includes('fav')));
+    if(max)L=L.slice(0,max);
+    grid.innerHTML=L.map(([p,t,n])=>{const c=t.includes('change'),gl=t.includes('global');const lab=n||((gl?'Global':'Local')+(c?' · changing':''));
+      return `<div class="v" data-v="${p}" ${full?'data-full="1"':''} data-t="${lab}"><video muted loop playsinline></video><span class="l ${c?'y':''}">${lab}</span></div>`}).join('');
+    hydrate(grid);}
+  $$('.chip',chips).forEach(c=>c.onclick=()=>show(c.dataset.f));show(F[0][0]);}
+mkGallery($('#gchipsP'),$('#ggridP'),12,false);
+
+/* ---------- comparison factory ---------- */
+const PF=E+'paper_figure_videos/',M=['Wan2.2 (text)','Force-Prompting','Kling Brush','StreamForce'];
+const CMP={lp:['Local','Local force, held fixed','Same push for every method. Text cannot localize it; baselines move the wrong thing or barely move.',['local_text_inference','local_force_prompting','local_kling','local_ours']],
+ lc:['Local·chg','Local force changes mid-rollout','Push direction/magnitude updated partway. Bidirectional baselines need the whole schedule up front — and still struggle to follow it.',['local_change_text_inference','local_change_force_prompting','local_change_kling','local_change_ours']],
+ gp:['Global','Global wind, held fixed','Wind acting on the whole scene; Kling Motion Brush has no notion of a global field.',['global_text_inference','global_force_prompting','global_kling','global_ours']],
+ gc:['Global·chg','Wind changes mid-rollout','Wind direction/strength changes during generation — the interactive regime only a causal model supports naturally.',['global_change_text_inference','global_change_force_prompting','global_change_kling','global_change_ours']],
+ sm:['Smoke','“Too weak… stronger, it must be”','Rightward wind gradually increases until the smoke reaches the alarm. StreamForce follows the changing force; bidirectional models need it all in advance.',null]};
+const cmpItems=k=>CMP[k][3]?CMP[k][3].map((v,i)=>[PF+'Fig_3/Fig_3_'+v,M[i],i===3]):[[PF+'Fig_1/Fig_1_force_prompting','Force-Prompting',false],[PF+'Fig_1/Fig_1_kling','Kling Brush',false],[PF+'Fig_1/Fig_1_StreamForce','StreamForce',true]];
+function mkCmp(chips,grid,full,title,desc,group){let cur='lc';
+  chips.innerHTML=Object.entries(CMP).map(([k,c])=>`<button class="chip" data-k="${k}">${c[0]}</button>`).join('');
+  function set(k){cur=k;$$('.chip',chips).forEach(x=>x.classList.toggle('on',x.dataset.k===k));
+    grid.innerHTML=cmpItems(k).map(([p,n,o])=>`<div class="v ${o?'of':''}" data-sync="${group}" data-v="${p}" ${full?'data-full="1"':''} data-t="${n}"><video muted playsinline></video><span class="l ${o?'o':''}">${n}</span></div>`).join('');
+    if(title)title.textContent=CMP[k][1];if(desc)desc.textContent=CMP[k][2];hydrate(grid);sync(grid.parentNode,group);}
+  $$('.chip',chips).forEach(c=>c.onclick=()=>set(c.dataset.k));set(cur);return {get cur(){return cur},set,replay:()=>sync(grid.parentNode,group)};}
+const cmpP=mkCmp($('#cchipsP'),$('#cgridP'),false,null,null,'cmpP');
+$('#cBigP').onclick=()=>{const k=cmpP.cur;openLB(CMP[k][1],cmpItems(k),CMP[k][2]);};
+
+/* ---------- user study factory ---------- */
+const S={preserve:{G:[[74.2,47.3,38.8],null,[20.8,31.2,40.4],[64.2,65.8,68.5]],L:[[48.8,32.3,30.8],[44.2,45.8,52.3],[15,17.7,17.7],[81.9,71.9,69.2]]},
+ change:{G:[[32.7,38.5,33.1],null,[7.3,28.1,35.4],[86.5,77.3,76.9]],L:[[6.2,25,19.2],[34.2,35.8,43.1],[4.2,12.3,13.1],[80.4,64.6,62.7]]}};
+const SM=[['Force-Prompting','var(--b1)'],['Kling Brush','var(--b2)'],['Wan2.2','var(--b3)'],['StreamForce (ours)','var(--ours)']];
+function mkStudy(seg,leg,bG,bL,hpx,dec){leg.innerHTML=SM.map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
+  [bG,bL].forEach(b=>b.innerHTML=[0,1,2].map(m=>`<div class="bg">${SM.map((x,j)=>`<div class="bb ${j===3?'o':''}" data-m="${m}" data-j="${j}" style="background:${x[1]};height:0"><span></span></div>`).join('')}</div>`).join(''));
+  function set(k){$$('button',seg).forEach(b=>b.classList.toggle('on',b.dataset.s===k));
+    [['G',bG],['L',bL]].forEach(([g,el])=>$$('.bb',el).forEach(b=>{const r=S[k][g][+b.dataset.j],sp=$('span',b);if(!r){b.classList.add('na');sp.textContent='–';return;}
+      b.classList.remove('na');const v=r[+b.dataset.m];b.style.height=(v/100*hpx)+'px';sp.textContent=dec?v.toFixed(1):Math.round(v);}));}
+  $$('button',seg).forEach(b=>b.onclick=()=>set(b.dataset.s));set('change');return set;}
+mkStudy($('#ssegP'),$('#slegP'),$('#bGP'),$('#bLP'),90,false);
+const studyX=mkStudy($('#ssegX'),$('#slegX'),$('#bGX'),$('#bLX'),290,true);
+
+/* ---------- latency ---------- */
+function mkLat(el,big){const L=[[big?'Force-Prompting (CogVideoX)':'FP (CogVideoX)',130,'~130 s'],[big?'Kling 1.5 Motion Brush †':'Kling Brush†',90,'≳90 s'],[big?'Wan2.2 TI2V':'Wan2.2 / FP',40,'~40 s']];
+  if(big)L.push(['Force-Prompting (Wan2.2)',40,'~40 s']);L.push([big?'StreamForce (ours)':'StreamForce',0.6,'0.6 s',1]);
+  const lo=Math.log10(.3),hi=Math.log10(200);
+  el.innerHTML=L.map(([n,v,t,o])=>`<div class="hb2 ${o?'o':''}"><div class="nm">${n}</div><div class="tr"><div class="fl" style="width:${(Math.log10(v)-lo)/(hi-lo)*100}%"></div></div><div class="val">${t}</div></div>`).join('');}
+mkLat($('#latP'),false);mkLat($('#latX'),true);
+
+/* ---------- rep ablation ---------- */
+const rep=[['F-Prompt Rep.',40.87,44.29],['Separate',41.79,47.38],['Ours (teacher)',42.13,49.99]];
+$('#ablRepX').innerHTML=`<h3>Physics-IQ score ↑</h3>`+['Global','Local'].map((g,gi)=>`<div style="font-size:19px;color:var(--muted);margin:20px 0 10px;font-weight:700">${g} force</div>`+
+  rep.map(([n,a,b],i)=>{const v=gi?b:a,o=i===2;return `<div class="hb2 ${o?'o':''}" style="grid-template-columns:200px 1fr 100px"><div class="nm">${n}</div><div class="tr"><div class="fl" style="width:${(v-35)/(52-35)*100}%"></div></div><div class="val">${v.toFixed(2)}</div></div>`}).join('')).join('')+
+  `<p style="font-size:14px;margin-top:8px;color:var(--dim)">axis starts at 35</p>`;
+
+/* ---------- pipeline hotspots ---------- */
+function mkPipe(pipe,steps,auto){let hot=$('.hot',pipe);if(!hot){hot=document.createElement('div');hot.className='hot';pipe.appendChild(hot);}
+  const list=$$('[data-r],[data-tgt]',steps);let cur=list[0],tm=null;
+  const hl=s=>{cur=s;list.forEach(x=>x.classList.toggle('on',x===s));
+    if(s.dataset.tgt){const t=$(s.dataset.tgt,pipe),p=4;if(!t.offsetWidth)return;pipe.classList.add('dim');$$('.cur',pipe).forEach(x=>x.classList.toggle('cur',false));t.classList.add('cur');
+      Object.assign(hot.style,{left:t.offsetLeft-p+'px',top:t.offsetTop-p+'px',width:t.offsetWidth+2*p+'px',height:t.offsetHeight+2*p+'px'});return;}
+    const [x,y,w,h]=s.dataset.r.split(',').map(Number);Object.assign(hot.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});};
+  const start=()=>{if(tm)clearInterval(tm);tm=setInterval(()=>hl(list[(list.indexOf(cur)+1)%list.length]),4500);};
+  if(auto)start();
+  list.forEach(s=>{s.onmouseenter=s.onclick=()=>{if(tm){clearInterval(tm);tm=null;}hl(s);};});
+  steps.addEventListener('mouseleave',()=>{if(auto)start();});
+  hl(cur);return ()=>hl(cur);}
+mkPipe($('#pipe'),$('#steps'),true);mkPipe($('#pipeX'),$('#stepsX'),false);
+const dRefresh=[mkPipe($('#dfig'),$('#dsteps'),true),mkPipe($('#dfigX'),$('#dstepsX'),true)];
+addEventListener('load',()=>dRefresh.forEach(f=>f()));
+
+/* ---------- force widget factory ---------- */
+const IM={local:new Image(),global:new Image()};IM.local.src='assets/slides/rep_local_balls.png';IM.global.src='assets/slides/rep_global_flag.png';
+const cm=v=>{const t=(v+1)/2,a=[49,99,200],m=[246,247,249],b=[214,64,43],l=(p,q,s)=>p.map((x,i)=>Math.round(x+(q[i]-x)*s));return t<.5?l(a,m,t*2):l(m,b,(t-.5)*2);};
+const widgets=[];
+function mkForce(root){const fc=$('canvas.main',root),fx=fc.getContext('2d'),chans=$$('.chan canvas',root),outs=$$('.chan figcaption b',root);
+  const sc=fc.width/740;const F={mode:'local',x:.545,y:.72,ang:-.4,mag:.6,r:+$('.rr',root).value*sc};
+  function cover(im){if(!im.naturalWidth)return;const w=fc.width,h=fc.height,s=Math.max(w/im.naturalWidth,h/im.naturalHeight);fx.drawImage(im,(w-im.naturalWidth*s)/2,(h-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s);}
+  function draw(){const w=fc.width,h=fc.height;fx.clearRect(0,0,w,h);cover(IM[F.mode]);const loc=F.mode==='local',ox=loc?F.x*w:w/2,oy=loc?F.y*h:h/2;
+    if(loc){fx.fillStyle='rgba(217,67,43,.28)';fx.strokeStyle='#d9432b';fx.lineWidth=3*sc;fx.beginPath();fx.arc(ox,oy,F.r,0,7);fx.fill();fx.stroke();}
+    else{fx.fillStyle='rgba(217,67,43,.12)';fx.fillRect(0,0,w,h);fx.strokeStyle='#d9432b';fx.lineWidth=7*sc;fx.strokeRect(3,3,w-6,h-6);}
+    const Ln=(36+F.mag*220)*sc,ex=ox+Math.cos(F.ang)*Ln,ey=oy+Math.sin(F.ang)*Ln,a=F.ang;
+    fx.strokeStyle=fx.fillStyle='#fff';fx.lineWidth=9*sc;fx.lineCap='round';fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=8;
+    fx.beginPath();fx.moveTo(ox,oy);fx.lineTo(ex,ey);fx.stroke();
+    fx.beginPath();fx.moveTo(ex+Math.cos(a)*18*sc,ey+Math.sin(a)*18*sc);fx.lineTo(ex+Math.cos(a+2.4)*28*sc,ey+Math.sin(a+2.4)*28*sc);fx.lineTo(ex+Math.cos(a-2.4)*28*sc,ey+Math.sin(a-2.4)*28*sc);fx.fill();fx.shadowBlur=0;
+    if(loc){fx.fillStyle='#fff';fx.beginPath();fx.arc(ox,oy,7*sc,0,7);fx.fill();}
+    const th=((-F.ang)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),vals=[0,-1+2*F.mag,Math.cos(th),Math.sin(th)];
+    chans.forEach((c,i)=>{const x=c.getContext('2d'),d=x.createImageData(c.width,c.height);
+      for(let yy=0;yy<c.height;yy++)for(let xx=0;xx<c.width;xx++){let v=vals[i];if(i===0){if(!loc)v=1;else{const dx=(xx/c.width-F.x)*w,dy=(yy/c.height-F.y)*h;v=dx*dx+dy*dy<=F.r*F.r?1:-1;}}
+        const [r,g,b]=cm(v),k=(yy*c.width+xx)*4;d.data[k]=r;d.data[k+1]=g;d.data[k+2]=b;d.data[k+3]=255;}x.putImageData(d,0,0);});
+    if(outs[0])outs[0].textContent=vals[1].toFixed(2);if(outs[1])outs[1].textContent=vals[2].toFixed(2);if(outs[2])outs[2].textContent=vals[3].toFixed(2);
+    $('.vals',root).textContent=`F=${F.mag.toFixed(2)}  θ=${Math.round(th*180/Math.PI)}°`;}
+  let dg=null;const pos=e=>{const r=fc.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];};
+  fc.onpointerdown=e=>{fc.setPointerCapture(e.pointerId);const [u,v]=pos(e);dg=[u,v];if(F.mode==='local'){F.x=u;F.y=v;}draw();};
+  fc.onpointermove=e=>{if(!dg)return;const [u,v]=pos(e),dx=(u-dg[0])*fc.width,dy=(v-dg[1])*fc.height,d=Math.hypot(dx,dy);if(d>4){F.ang=Math.atan2(dy,dx);F.mag=Math.min(1,d/(240*sc));}draw();};
+  fc.onpointerup=()=>dg=null;
+  $$('.mode button',root).forEach(b=>b.onclick=()=>{$$('.mode button',root).forEach(x=>x.classList.toggle('on',x===b));F.mode=b.dataset.m;$('.rw',root).style.visibility=F.mode==='local'?'visible':'hidden';F.ang=F.mode==='local'?-.4:.1;draw();});
+  $('.rr',root).oninput=e=>{F.r=+e.target.value*sc;draw();};widgets.push(draw);draw();}
+mkForce($('#fwP'));mkForce($('#fwX'));
+IM.local.onload=IM.global.onload=()=>widgets.forEach(d=>d());
+// outs index fix: first figcaption (mask) has no <b>, so outs = [mag, cos, sin]
+
+/* ---------- ablations (poster table) ---------- */
+const AB={change:['Ablation: force-changing supervision',[['slides/abl_wo_change','w/o force-changing data',false],['slides/abl_w_change','w/ force-changing data (ours)',true]],'Without force-changing supervision, the causal student ignores force changes. User study (global / local): 15.2% / 0% → 71.7% / 88.6%.'],
+  diverse:['Ablation: diverse data initialization',[['slides/abl_wo_diverse','w/o diverse data',false],['slides/abl_w_diverse','w/ diverse data (ours)',true]],'Without diverse image–force data the student overfits to synthetic scenes. Physics-IQ (global / local): 27.82 / 20.50 → 40.99 / 46.31.']};
+$$('tr[data-ab]').forEach(r=>r.onclick=()=>{const d=AB[r.dataset.ab];openLB(d[0],d[1],d[2]);});
+
+/* ---------- lightbox ---------- */
+const lb=$('#lb');let lbPaused=[];
+function openLB(title,items,desc){$('.ttl2',lb).textContent=title||'';$('.dsc',lb).textContent=desc||'';
+  $('.items',lb).innerHTML=items.map(([p,n,o,img])=>`<div class="it ${o?'o':''}">${img?`<img src="${p}">`:`<video src="${FULL(p)}" muted playsinline ${items.length===1?'loop':''}></video>`}${n?`<div class="cap">${n}</div>`:''}</div>`).join('');
+  lb.classList.add('on');lbPaused=$$('#poster video').filter(v=>!lb.contains(v)&&!v.paused);lbPaused.forEach(v=>v.pause());
+  const vs=$$('video',lb);let done=0;vs.forEach(v=>{v.play().catch(()=>{});if(vs.length>1)v.onended=()=>{if(++done>=vs.length){done=0;setTimeout(()=>vs.forEach(x=>{x.currentTime=0;x.play();}),350);}};});}
+function closeLB(){if(!lb.classList.contains('on'))return false;lb.classList.remove('on');$$('video',lb).forEach(v=>v.pause());$('.items',lb).innerHTML='';lbPaused.forEach(v=>v.play().catch(()=>{}));return true;}
+lb.onclick=closeLB;
+
+/* ---------- expand overlay ---------- */
+const xp=$('#xp'),xpages=$$('.xpage'),TT={mot:'Motivation',met:'Method',dat:'Data',res:'Results',eva:'Experiments'};
+let xsec=null,xi=0,inited=false;
+function xList(){return xpages.filter(p=>p.dataset.sec===xsec);}
+function openXP(sec,idx=0){xsec=sec;if(!inited){inited=true;mkGallery($('#gchipsX'),$('#ggridX'),0,false);window.cmpX=mkCmp($('#cchipsX'),$('#cgridX'),true,$('#cTitleX'),$('#cDescX'),'cmpX');$('#cReplayX').onclick=()=>cmpX.replay();}
+  $('#xpTitle').textContent=TT[sec];
+  $('#xpTabs').innerHTML=xList().map((p,i)=>`<button data-i="${i}">${p.dataset.tab}</button>`).join('');
+  $$('#xpTabs button').forEach(b=>b.onclick=()=>showX(+b.dataset.i));
+  pauseIn($('.cols'));xp.classList.add('on');showX(idx);}
+function showX(i){const L=xList();i=Math.max(0,Math.min(L.length-1,i));xpages.forEach(p=>{if(p.classList.contains('on')){p.classList.remove('on');pauseIn(p);}});
+  xi=i;const p=L[i];p.classList.add('on');hydrate(p);syncAll(p);$$('#xpTabs button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  dRefresh.forEach(f=>f());if(p.querySelector('#bGX'))studyX($('#ssegX .on').dataset.s);}
+function closeXP(){if(!xp.classList.contains('on'))return false;xp.classList.remove('on');xpages.forEach(p=>{p.classList.remove('on');pauseIn(p);});hydrate($('.cols'));syncAll($('.cols'));return true;}
+$$('.xbtn').forEach(b=>b.onclick=e=>{e.stopPropagation();openXP(b.dataset.x);});
+$('#xpClose').onclick=closeXP;$('#xpPrev').onclick=()=>showX(xi-1);$('#xpNext').onclick=()=>showX(xi+1);
+xp.addEventListener('click',e=>{if(e.target===xp)closeXP();});
+$$('[data-ablgo]').forEach(b=>b.onclick=()=>{openXP('eva',xpages.filter(p=>p.dataset.sec==='eva').indexOf($('#xAblChange')));});
+
+/* clicks on media → lightbox */
+P.addEventListener('click',e=>{if(lb.contains(e.target))return;const el=e.target.closest('[data-v],[data-img]');if(!el||e.target.closest('#steps,#stepsX,#dsteps,#dstepsX'))return;if(el.id==='pipeX')return;
+  if(el.dataset.v)openLB(el.dataset.t||'',[[el.dataset.v,'',false]]);else openLB(el.dataset.t||'',[[el.dataset.img,'',false,1]]);});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  if(e.key==='Escape'){if(!closeLB())closeXP();}
+  else if(xp.classList.contains('on')&&!lb.classList.contains('on')&&(e.key==='ArrowRight'||e.key==='PageDown'))showX(xi+1);
+  else if(xp.classList.contains('on')&&!lb.classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='PageUp'))showX(xi-1);
+  else if(e.key==='f'||e.key==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();});
+
+hydrate($('.cols'));syncAll($('.cols'));
+})();
+</script>
+</body>
+</html>

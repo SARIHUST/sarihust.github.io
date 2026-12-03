@@ -1,3 +1,16 @@
+@InProceedings{tahboub2026socialinteractionvideogeneration,
+  abbr={arXiv'26},
+  selected={false},
+  bibtex_show={true},
+  preview={InterVideo.png},
+  html={https://arxiv.org/pdf/2611.37376},
+  title={Social Interaction Video Generation Needs a Social Plan},
+  author={Tahboub, Hamza and Wang, Hanhui and Jiang, Huaizu},
+  year={2026},
+  booktitle={arXiv},
+  abstract={We address text-driven social interaction video generation, where a caption names only the action and social norms decide the rest, such as who responds and when, where each person looks, and how each person feels. Although video generation has advanced significantly in the past few years, existing models still often get these interactions wrong, adding or dropping people, leaving actions unanswered, and performing actions out of order. We present InterVideo, which represents social behavior as a social plan of every person's 3D motion, gaze, and emotion. A vision-language model (VLM) trained on motion capture and in-the-wild videos generates the plan's motion and gaze from the caption, a learned critic chooses among its samples, and a larger VLM infers emotion. A video diffusion model then generates the video from the plan, following each person's pose, gaze, and emotion. On 400 held-out two-person captions, InterVideo depicts the interactions more faithfully than the video model it is built on (VQA accuracy .709 vs. .644) at comparable visual quality, with the largest gains in the people's actions, interactions, and gaze.}
+}
+
 @InProceedings{wang2026streamingvideogenerationstreaming,
   abbr={SA'26},
   selected={true},
@@ -5,6 +18,7 @@
   preview={StreamForce.png},
   html={https://arxiv.org/pdf/2606.07508},
   code={https://github.com/neu-vi/StreamForce},
+  poster={posters/StreamForce_SA26_poster/index.html},
   website={http://neu-vi.github.io/StreamForce},
   title={Streaming Video Generation with Streaming Force Control}, 
   author={Wang*, Hanhui and Xie*, Yiming and Feng, Haiwen and Lv, Zhaoyang and Wang†, Shenlong and Jiang†, Huaizu},
@@ -24,6 +38,7 @@
   website={https://neu-vi.github.io/SNAP/},
   talk={https://www.youtube.com/watch?v=OpGSYEjSJ1c},
   slides={slides/SNAP_Talk_NERD.pptx},
+  matlab={https://www.mathworks.com/help/pointcloud/ref/snap.html},
   title =    {SNAP: Towards Segmenting Anything in Any Point Cloud},
   author =       {Gupta*, Aniket and Wang*, Hanhui and Saunders, Charles and RoyChowdhury, Aruni and Singh, Hanumant and Jiang, Huaizu},
   booktitle={The 13th International Conference on 3D Vision},
